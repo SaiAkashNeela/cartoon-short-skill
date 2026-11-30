@@ -115,6 +115,22 @@ the same moment, pair set with env for mood (bedroom + night, kitchen + morning,
 The narrator is not the character (the script talks *about* "you"), so the mouth is animated by
 expression keyframes, not lip-synced to the voice. Keep it that way unless the user wants the character to talk.
 
+## Optional: papercraft style (third-party skill)
+
+For a pop-up paper diorama look instead of Bobble's toon world, use the MIT-licensed
+[papercraft](https://github.com/xikhar/papercraft) skill by xikhar (pin a commit; it is not part of this repo). Keep this
+skill's audio side (script.json, voices, `audio.py` with synced music, `captions.py`), build the film in papercraft's
+`popup-3d` harness (write your own `scene.js`, time its rises and camera to `timeline.json`, make Bobble a paper hero:
+yellow beanie, blue hoodie, round pale face), then:
+
+```bash
+node $SKILL/scripts/papercraft_render.mjs <served root> <page> <seconds> film.mp4 --size 720x1280 --workers 3
+bash $SKILL/scripts/papercraft_finish.sh film.mp4 <proj> final.mp4 @YourHandle   # 1080x1920 + audio + captions
+```
+
+Without a GPU a 720x1280 papercraft frame takes ~6 s per worker, so a 50 s Short renders in about 50 minutes on 3
+workers. papercraft's own `capture.py` needs a GPU for its fast video path; `papercraft_render.mjs` doesn't.
+
 ## Workflow
 
 Use a project directory outside any git repo the user cares about (e.g. a temp or scratch directory). `$SKILL` below is this folder.

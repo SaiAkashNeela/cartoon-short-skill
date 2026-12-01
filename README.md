@@ -55,7 +55,7 @@ their own voice, with lip sync and a name tag:
 
 ![Cast](docs/images/cast.jpg)
 
-**9 locations.** Each shot picks where it happens, and the time of day changes the light, the windows and the lamps:
+**16 locations.** Each shot picks where it happens, and the time of day changes the light, the windows and the lamps:
 
 ![Sets](docs/images/sets.jpg)
 

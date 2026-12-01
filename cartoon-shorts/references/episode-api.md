@@ -182,6 +182,13 @@ room with the bedside lamp on and the moon in the window. `references/sets.jpg` 
 | `street` | sidewalk, curb, road, row of city buildings, street lamp, bench, bin, hydrant | windows and lamp light up at night |
 | `space` | grey moon surface with craters, rocket (right), flag, Earth in a black starry sky | overrides sky and lighting, whatever `env` says |
 | `beach` | sand, sea with moving foam line, palm tree (right), umbrella + towel (left), beach ball | outdoor sky + clouds |
+| `gym` | mirror (left), dumbbell rack and treadmill with a glowing screen (right), kettlebells, purple yoga mat | ceiling light |
+| `bathroom` | vanity with sink, mirror and toothbrush cup (left), bathtub with a striped shower curtain (right), towel, bath scale | mint tiles |
+| `supermarket` | three shelf units of colourful products, "FRESH DEALS" sign, a loaded shopping cart (right, in front) | bright, even light |
+| `classroom` | blackboard with chalk drawings (left), teacher's desk with books, apple and globe (right), student desk, ticking clock | |
+| `park` | grass, sandy path, trees and hills, bench (left), lamp post, playground slide (right), flowers | outdoor sky; lamp lights at night |
+| `diner` | red-and-white floor, counter with stools and a menu board (left), flickering "OPEN" neon, booth with burger, fries and soda (right) | |
+| `bank` | marble floor, columns, "BANK" sign, teller counter with a piggy bank and coin stacks (left), round vault door (right) | vault wheel sways |
 | `cosmos` | deep space at true relative scale, laid out along -z (see 5c) | overrides sky and lighting; camera far plane 250,000 |
 | `studio` | nothing: a plain backdrop of `shot.backdrop` (default `#ffd93b`) with even, shadow-free front lighting | for thumbnails, logos and cut-outs; render with `STILLS_PNG=1` for lossless stills |
 

@@ -10,6 +10,12 @@
   figures into scenes, often in colour (17 of ~95 images had to be redone). An `editOf` from an already-good scene
   also works when you need the same place again.
 - Continuity: if a character has died, say "<name> is NOT in this image" (a 30-years-later shot showed Bobble alive).
+- Family **line-up** sheet as `editOf`: it pulls the line-up's children (and Bobble) into adult-era scenes. Add "Only
+  the named characters appear; no children, no other family members." (Part 2: fixed all six shots.)
+- A bystander that takes a lead's colour (Mira's teal jacket on a grey extra): fix it locally with a PIL hue mask
+  (desaturate that colour away from the lead) instead of paying for a new image.
+- Right after `fetch`, check each image for black letterbox bars or a drawn white border (scan the edge rows/columns);
+  crop and resize back to 1920×1080.
 - Review every image on a contact sheet (`assets.py sheet`) before making clips from it.
 - Thumbnail pictures: `editOf` the sheet + "Create a NEW image, a YouTube thumbnail composition, 16:9 … Do NOT include
   the character sheet layout … large empty dark area at top/left for a title. No text."
@@ -23,12 +29,17 @@
 - Crowd clips: add "all people stay grey with plain grey ball heads, no colour" or the model recolours them.
 - Check each clip's frames. The model invents things: a moving star got a wavy smoke ribbon. Simple, precise motion
   (one star drifting, a light switching on) is better done in code over a cleaned still (PIL + ffmpeg, ~30 s render).
-- If the clip is shorter than its narration, build.py continues on the still (no fade at the join).
+- Clips with a physical action (opening a door): say "Locked-off static camera, no camera movement … No new characters,
+  no smoke clouds." Without it the camera drifted, cartoon cloud puffs filled the floor and the door never moved. The
+  model draws snow and steam as puffy clouds; ask for "snow flakes" or "mist".
+- If the clip is shorter than its narration, build.py continues on the still (no fade at the join). A line that runs
+  past a clip *ending inside the shot* can crash the fade: lengthen that shot's `pause` instead.
 
 ## Narration (Cartesia connector)
 
 model `sonic` (latest), speed 0.9, `emotion` from the shot, output mp3 44.1 kHz 128 kbps, one file per shot
-`gen/vo_NNN.mp3`. Numbers as words in `say`. ~1,550 words ≈ 10.3 min of voice ≈ 13.6 min of video.
+`gen/vo_NNN.mp3`. Numbers as words in `say`. ~1,550 words ≈ 10.3 min of voice ≈ 13.6 min of video. Measured rates
+at speed 0.9: Carl ≈ 150 wpm, Marian ≈ 146 wpm; measure the first few lines before trimming a script.
 
 ## Music (`arivustudio_generate_music`, Lyria)
 
@@ -44,7 +55,16 @@ LEAD 0.35 s before each line, `pause` after (0.6–2.5 s; long pauses after emot
 cold open (`title_card.after_shot`), end card last. Day counters sit high (`counter_y` 0.22) so they don't cover faces.
 Subtitles: DejaVu Sans 32 px, max 2 lines × 46 chars, timed by character share of the line.
 
+## Sequels (Part 2+)
+
+Build the "previously" cold open from the earlier part's own stills, clips and a narration line: copy the files in
+(never edit the earlier project) and record their original generation ids in `gen/img_NNN.json` / `gen/clip_ids.json`
+with a "reused from Part N" note so `archive.py` still lists an id for every shot. Part 2's 53 s recap cost nothing new.
+
 ## Files and limits
+
+- ArivuStudio file links answer with a 302: download with `curl -L` (without it you save a "Found. Redirecting" text
+  file under the media name).
 
 - SendUserFile limit is 500 MB: send the `share` copy (CRF 23). The CRF 19 master goes to YouTube.
 - GitHub rejects files over 100 MB and this kind of session cannot create GitHub releases; host big files on R2
@@ -53,7 +73,8 @@ Subtitles: DejaVu Sans 32 px, max 2 lines × 46 chars, timed by character share 
   before ending a session. ArivuStudio keeps every image, clip and music cue in its library (fresh links via
   `arivustudio_get_generation`).
 
-## Costs (Part 1, 13.6 min)
+## Costs
 
 Images ~£6 (≈120 incl. redos) · clips ~£11 (14 incl. 3 rejected) · music ~£0.75 · thumbnails £0.20 → ≈ £18, plus
-Cartesia credits for ~1,550 words.
+Cartesia credits for ~1,550 words. Part 1 (13.6 min).
+Part 2 (9.5 min, recap reused): images ~£3.13 · 7 clips £4.84 (1 redo) · music £0.30 · thumbnails £0.20 → ≈ £8.50.

@@ -11,6 +11,8 @@ thumbnails/thumbs.json:
   ...
 }
 x < 0 means "from the right edge". Keep the bottom-right corner clear: YouTube puts the duration badge there.
+"part": 2 (per entry, or once at the top level as "_part") adds a medium "PART 2" badge under the headline. Every
+Part 2+ thumbnail must have it (the user's rule); it is skipped where the headline already says PART.
 """
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
@@ -28,7 +30,7 @@ def grade(im):
     v = v.filter(ImageFilter.GaussianBlur(120))
     return Image.composite(im, Image.blend(im, Image.new('RGB', (W, H)), 0.55), v)
 
-def headline(im, lines, size, align, x, y, fontpath):
+def headline(im, lines, size, align, x, y, fontpath, part=None):
     f = ImageFont.truetype(fontpath, size)
     lh = int(size * 1.08)
     txt = Image.new('RGBA', (W, H), (0, 0, 0, 0)); shadow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
@@ -43,6 +45,19 @@ def headline(im, lines, size, align, x, y, fontpath):
             d.text((cx, cy), w, font=f, fill=COLOURS.get(col, COLOURS['white']) + (255,), stroke_width=2,
                    stroke_fill=(10, 10, 10, 255))
             cx += d.textlength(w, font=f)
+    if part and not any('PART' in w.upper() for ln in lines for w, _ in ln):
+        bf = ImageFont.truetype(fontpath, max(60, int(size * 0.46)))
+        label = f'PART {part}'
+        bottom = max(d.textbbox((0, y + li * lh), ''.join(w for w, _ in ln), font=f)[3] for li, ln in enumerate(lines))
+        l, t, r, b = d.textbbox((0, 0), label, font=bf)
+        px, py = int(bf.size * 0.32), int(bf.size * 0.16)
+        bw, bh = (r - l) + 2 * px, (b - t) + 2 * py
+        bx = x - bw if align == 'right' else x
+        by = bottom + int(size * 0.16)
+        ds.rounded_rectangle((bx + 4, by + 6, bx + bw + 4, by + bh + 6), radius=int(bh * 0.2), fill=(0, 0, 0, 200))
+        d.rounded_rectangle((bx, by, bx + bw, by + bh), radius=int(bh * 0.2), fill=COLOURS['accent'] + (255,),
+                            outline=(10, 10, 10, 255), width=3)
+        d.text((bx + px - l, by + py - t), label, font=bf, fill=(18, 18, 20, 255))
     out = im.convert('RGBA')
     out.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(9)))
     out.alpha_composite(txt)
@@ -51,10 +66,11 @@ def headline(im, lines, size, align, x, y, fontpath):
 if __name__ == '__main__':
     R = os.path.abspath(sys.argv[1]); T = f'{R}/thumbnails'
     spec = json.load(open(f'{T}/thumbs.json'))
+    part = spec.pop('_part', None)
     fontpath = next(p for p in (f'{R}/fonts/Anton-Regular.ttf', f'{SKILL}/fonts/Anton-Regular.ttf') if os.path.exists(p))
     for name, c in spec.items():
         im = headline(grade(Image.open(f"{T}/{c['src']}")), c['lines'], c.get('size', 150), c.get('align', 'left'),
-                      c.get('x', 56), c.get('y', 36), fontpath)
+                      c.get('x', 56), c.get('y', 36), fontpath, c.get('part', part))
         im.save(f'{T}/{name}.jpg', quality=92)
         print(name, os.path.getsize(f'{T}/{name}.jpg') // 1024, 'KB')
     names = list(spec)

@@ -77,6 +77,7 @@ needs a clip). Write numbers as words in `say` ("nine fourteen") and as digits i
    Preview the cards alone with `build.py <project> cards`. QA: grab frames at the cold open, title card, a counter,
    a clip, the voice handover and the end card; confirm `frames: ... OK`, mix ≈ -16 LUFS.
 8. **Thumbnails**: 3–4 concepts (see youtube.md), `python3 scripts/thumbs.py <project>`, check `feed_check.jpg`.
+   Part 2 and later: `"_part": N` in `thumbs.json` puts a medium "PART N" badge under every headline (required).
 9. **Publish** (youtube.md): R2 link → `upload_video` scheduled for the night slot, captions, thumbnail A; the user
    adds B and C in YouTube Studio → Test & Compare.
 10. **Record** (youtube.md, Records): write `record.md`, run `scripts/archive.py <project> <slug> --upload`, and add
@@ -88,4 +89,5 @@ needs a clip). Write numbers as words in `say` ("nine fourteen") and as digits i
 - The lead looks exactly the same in every image; no scarf, no long coat (that was another channel's look).
 - Background people: light-grey round heads, dot eyes, grey clothes, never a line-up facing camera.
 - Music low ("little to medium"), subtitles small, title and end cards animated with fades.
+- Every Part 2+ thumbnail shows "PART N" in medium size under the title.
 - Ask before spending on a new story's images; show samples before big batches; never upload without the user's go.

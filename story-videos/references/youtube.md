@@ -14,6 +14,11 @@ Make 3–4 concepts from different hooks and render them with `scripts/thumbs.py
 Pictures: ArivuStudio `editOf` the character sheet (production.md), leave empty dark space for the words, nothing
 important bottom-right (duration badge). Check `feed_check.jpg`: words must read at 320 px wide.
 
+**Part 2 and later (the user's rule): every thumbnail shows "PART N" under the headline in a medium yellow badge**,
+so viewers see at a glance there is more story. Put `"_part": N` at the top of `thumbs.json`; `thumbs.py` draws it on
+every option (skipped where the headline already says PART). Check the badge does not cover a face or the hat; move
+the headline (`x`, `y`, `size`) if it does.
+
 **Test & Compare exists only in YouTube Studio, not in the API.** Upload with thumbnail A through the API, then the
 user opens the video in Studio → Thumbnail → Test & Compare → adds B and C. YouTube shows each to part of the
 audience and keeps the one with the most watch time. Do this for every video.

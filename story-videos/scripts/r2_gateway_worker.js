@@ -1,7 +1,10 @@
 // Upload gateway for the bobble-uploads R2 bucket.
 // Deployed as a Cloudflare Worker with:
 //   BUCKET              R2 binding to the bucket
-//   UPLOAD_KEY_SHA256   secret: hex SHA-256 of the upload password (the password itself is never stored)
+//   UPLOAD_KEY_SHA256   secret: hex SHA-256 of the admin password (the password itself is never stored)
+//   _auth/proxy-key.sha256 (object in the bucket, never reachable through the routes below): hash of a second
+//   password that the Claude cloud environment's network proxy injects as x-upload-key for every session,
+//   scheduled tasks included. Set it with POST /enroll (needs x-admin-key = admin password, x-upload-key = new one).
 //
 // Public (no password), so YouTube can fetch the video:
 //   GET/HEAD /f/uploads/<key>          download (Range supported); only the uploads/ prefix
@@ -23,12 +26,21 @@ const json = (o, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
 const okKey = (k) => !!k && ALLOWED.some((p) => k.startsWith(p)) && !k.includes("..") && k.length < 512;
 
-async function authed(req, env) {
-  const k = req.headers.get("x-upload-key") || "";
-  if (!k || !env.UPLOAD_KEY_SHA256) return false;
-  const a = enc.encode(hex(await crypto.subtle.digest("SHA-256", enc.encode(k))));
-  const b = enc.encode(String(env.UPLOAD_KEY_SHA256).toLowerCase());
+const sha = async (k) => hex(await crypto.subtle.digest("SHA-256", enc.encode(k)));
+const same = (x, y) => {
+  const a = enc.encode(x), b = enc.encode(String(y || "").toLowerCase());
   return a.byteLength === b.byteLength && crypto.subtle.timingSafeEqual(a, b);
+};
+const PROXY_KEY = "_auth/proxy-key.sha256";
+
+async function authed(req, env, header = "x-upload-key") {
+  const k = req.headers.get(header) || "";
+  if (!k) return false;
+  const h = await sha(k);
+  if (env.UPLOAD_KEY_SHA256 && same(h, env.UPLOAD_KEY_SHA256)) return true;
+  if (header !== "x-upload-key") return false;
+  const o = await env.BUCKET.get(PROXY_KEY);
+  return !!o && same(h, (await o.text()).trim());
 }
 
 async function serve(req, env, key) {
@@ -68,6 +80,13 @@ export default {
       const key = decodeURIComponent(p.slice(3));
       if (!key.startsWith("uploads/") || !okKey(key)) return new Response("Not found", { status: 404 });
       return serve(req, env, key);
+    }
+    if (req.method === "POST" && p === "/enroll") {
+      if (!(await authed(req, env, "x-admin-key"))) return new Response("Unauthorized", { status: 401 });
+      const k = req.headers.get("x-upload-key") || "";
+      if (k.length < 16) return json({ error: "x-upload-key too short" }, 400);
+      await env.BUCKET.put(PROXY_KEY, await sha(k));
+      return json({ enrolled: true });
     }
     if (!(await authed(req, env))) return new Response("Unauthorized", { status: 401 });
 

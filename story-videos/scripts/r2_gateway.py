@@ -3,12 +3,18 @@
 
 Env:
   R2_GATEWAY_URL       e.g. https://bobble-uploads-gateway.<subdomain>.workers.dev
-  R2_GATEWAY_KEY_FILE  file holding the upload password (never print it, never commit it)
+  R2_GATEWAY_KEY_FILE  optional file holding the admin password (never print it, never commit it). Without it the
+                       request carries a placeholder x-upload-key and the cloud environment's proxy injects the
+                       real one (network secret for bobble-uploads-gateway.mrsan.workers.dev).
 
 Usage:
   python3 -I r2_gateway.py put <file> <key>        # key starts with uploads/ (auto-deleted after 1 day) or backups/
   python3 -I r2_gateway.py list [prefix]
   python3 -I r2_gateway.py delete <key>
+  python3 -I r2_gateway.py get <key> <local_file>
+  python3 -I r2_gateway.py index-add "| date | type | title | https://youtu.be/ID | `backups/<slug>/` |"
+      (adds the row to backups/INDEX.md, newest first; if a row with the same record folder or YouTube link
+       exists it is replaced, so it also fixes a row, e.g. once the YouTube id is known)
 put prints JSON with the public link for uploads/ keys (that is the URL to give upload_video).
 """
 import json, os, sys, time, urllib.parse
@@ -18,10 +24,12 @@ PART = 50 * 1024 * 1024  # Worker request bodies are capped at 100 MB; R2 parts 
 
 
 def cfg():
-    base = os.environ["R2_GATEWAY_URL"].rstrip("/")
-    with open(os.environ["R2_GATEWAY_KEY_FILE"]) as f:
-        key = f.read().strip()
-    return base, {"x-upload-key": key}
+    base = os.environ.get("R2_GATEWAY_URL", "https://bobble-uploads-gateway.mrsan.workers.dev").rstrip("/")
+    kf = os.environ.get("R2_GATEWAY_KEY_FILE")
+    if kf and os.path.exists(kf):
+        with open(kf) as f:
+            return base, {"x-upload-key": f.read().strip()}
+    return base, {"x-upload-key": "proxy-injects-the-real-key"}
 
 
 def call(method, url, headers, retries=4, **kw):
@@ -43,8 +51,8 @@ def call(method, url, headers, retries=4, **kw):
 def put(path, key):
     base, h = cfg()
     size = os.path.getsize(path)
-    ctype = {".mp4": "video/mp4", ".jpg": "image/jpeg", ".png": "image/png", ".srt": "text/plain",
-             ".gz": "application/gzip", ".json": "application/json", ".md": "text/markdown"}.get(
+    ctype = {".mp4": "video/mp4", ".jpg": "image/jpeg", ".png": "image/png", ".srt": "text/plain; charset=utf-8",
+             ".gz": "application/gzip", ".json": "application/json; charset=utf-8", ".md": "text/markdown; charset=utf-8"}.get(
         os.path.splitext(path)[1].lower(), "application/octet-stream")
     q = lambda **p: urllib.parse.urlencode({"key": key, **p})
     if size <= PART:
@@ -72,6 +80,24 @@ def put(path, key):
     print(json.dumps(res, indent=1))
 
 
+def index_add(row):
+    import re, tempfile
+    row = row.strip()
+    if not (row.startswith("|") and row.endswith("|") and row.count("|") == 6):
+        sys.exit("row must be a 5-column markdown table row: | date | type | title | youtube | record |")
+    base, h = cfg()
+    lines = call("GET", f"{base}/b/backups/INDEX.md", h).content.decode("utf-8").splitlines()
+    cells = [c.strip() for c in row.strip("|").split("|")]
+    keys = {c for c in (cells[3], cells[4]) if re.search(r"youtu\.be/[\w-]{6,}|backups/[\w.-]+/", c)}
+    lines = [l for l in lines if not (l.startswith("| ") and any(k in l for k in keys))]
+    at = next(i for i, l in enumerate(lines) if l.startswith("|---")) + 1
+    lines.insert(at, row)
+    with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    put(f.name, "backups/INDEX.md")
+    os.unlink(f.name)
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -82,6 +108,14 @@ def main():
         base, h = cfg()
         prefix = sys.argv[2] if len(sys.argv) > 2 else ""
         print(json.dumps(call("GET", f"{base}/list?{urllib.parse.urlencode({'prefix': prefix})}", h).json(), indent=1))
+    elif cmd == "get" and len(sys.argv) == 4:
+        base, h = cfg()
+        r = call("GET", f"{base}/b/{urllib.parse.quote(sys.argv[2])}", h)
+        with open(sys.argv[3], "wb") as f:
+            f.write(r.content)
+        print(f"{len(r.content)} bytes -> {sys.argv[3]}")
+    elif cmd == "index-add" and len(sys.argv) == 3:
+        index_add(sys.argv[2])
     elif cmd == "delete" and len(sys.argv) == 3:
         base, h = cfg()
         print(call("DELETE", f"{base}/delete?{urllib.parse.urlencode({'key': sys.argv[2]})}", h).text)

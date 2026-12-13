@@ -19,6 +19,7 @@ Files in this skill:
 - `scripts/build.py`: the assembler (timeline, Ken Burns, clips, cards, music mix, subtitles, final, share copy)
 - `scripts/assets.py`: image prompts from the shot list, downloads, status, contact sheets and clip strips for review
 - `scripts/thumbs.py`: thumbnail compositor (AI picture + Anton headline)
+- `scripts/archive.py`: builds and uploads the permanent R2 record of an episode (README, transcript, images, audio)
 - `scripts/r2_gateway.py` + `scripts/r2_gateway_worker.js`: puts the finished MP4 on R2 through the upload Worker and prints the public link for the YouTube upload
 - `scripts/fetch_fonts.sh`: downloads Cinzel, Montserrat and Anton into `fonts/` (run once per machine)
 - `references/cast.md`: **the cast bible: locked reference-sheet ids, descriptions, voices. Read first.**
@@ -78,6 +79,8 @@ needs a clip). Write numbers as words in `say` ("nine fourteen") and as digits i
 8. **Thumbnails**: 3–4 concepts (see youtube.md), `python3 scripts/thumbs.py <project>`, check `feed_check.jpg`.
 9. **Publish** (youtube.md): R2 link → `upload_video` scheduled for the night slot, captions, thumbnail A; the user
    adds B and C in YouTube Studio → Test & Compare.
+10. **Record** (youtube.md, Records): write `record.md`, run `scripts/archive.py <project> <slug> --upload`, and add
+   the row to `backups/INDEX.md`. Do it again once the YouTube id is known. Everything but the video is kept forever.
 
 ## Non-negotiables (from the user)
 

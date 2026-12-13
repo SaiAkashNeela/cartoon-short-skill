@@ -53,23 +53,50 @@ upload itself can happen any time after the 08:00 quota reset.
 `upload_video` downloads from a URL, and the master MP4 is 600+ MB (GitHub refuses files over 100 MB).
 
 - Bucket `bobble-uploads` (private). Lifecycle: `uploads/` deletes itself 1 day after upload; incomplete
-  multipart uploads are aborted after 1 day. `backups/` is kept (project tarballs, master copies, thumbnails, srt).
+  multipart uploads are aborted after 1 day. `backups/` is kept forever: the records (see "Records" below).
 - Upload gateway: the Worker `bobble-uploads-gateway` (source `scripts/r2_gateway_worker.js`), at
   `https://bobble-uploads-gateway.mrsan.workers.dev`, with an R2 binding to the bucket. Writes, lists, deletes and
-  `backups/` reads need the header `x-upload-key`. `GET /f/uploads/<key>` is public (Range supported) so YouTube can
-  fetch it, and only works for `uploads/`, so give hosted files unguessable names.
-- The Worker stores only the SHA-256 of the password (secret `UPLOAD_KEY_SHA256`). The password lives in a mode-600
-  file in the session scratchpad and is never printed. If the file is gone (new container), rotate:
-  `umask 077; openssl rand -hex 32 > <scratch>/r2_gateway.key`, print only `sha256sum` of it, then set the Worker
-  secret with the Cloudflare connector: `PUT /accounts/{account_id}/workers/scripts/bobble-uploads-gateway/secrets`
+  `backups/` reads (`GET /b/<key>`) need the header `x-upload-key`. `GET /f/uploads/<key>` is public (Range
+  supported) so YouTube can fetch it, and only works for `uploads/`, so give hosted files unguessable names.
+- Keys: the cloud environment "full" has a network secret for that host (header `x-upload-key`), so every session
+  and scheduled task gets it injected by the proxy. `r2_gateway.py` sends a placeholder and needs no setup. Never
+  add, print or store a key. The Worker keeps only hashes: the admin password's hash in the secret
+  `UPLOAD_KEY_SHA256`, and the injected key's hash in the bucket object `_auth/proxy-key.sha256` (unreachable through
+  the routes). To change the injected key: change the network secret in the environment's settings, then
+  `POST /enroll` with `x-admin-key: <admin password>` and a placeholder `x-upload-key`. To rotate the admin password
+  instead: `umask 077; openssl rand -hex 32 > <scratch>/r2_gateway.key`, print only its `sha256sum`, then with the
+  Cloudflare connector `PUT /accounts/{account_id}/workers/scripts/bobble-uploads-gateway/secrets`
   `{name: "UPLOAD_KEY_SHA256", text: <hash>, type: "secret_text"}`.
 - Why not S3 keys: the R2 temp-credentials API must be called with the parent token's own value, which the
   Cloudflare connector does not have, and S3 secrets would have to pass through chat.
 
-1. `export R2_GATEWAY_URL=https://bobble-uploads-gateway.mrsan.workers.dev R2_GATEWAY_KEY_FILE=<scratch>/r2_gateway.key`
-2. `python3 -I scripts/r2_gateway.py put <master.mp4> uploads/<slug>-$(openssl rand -hex 8).mp4` (50 MB parts,
-   retries, size check; prints `public_url`). Same for thumbnail A. Keep a copy of the master and the project tarball
-   under `backups/<slug>/`.
+1. `python3 -I scripts/r2_gateway.py put <master.mp4> uploads/<slug>-$(openssl rand -hex 8).mp4` (50 MB parts,
+   retries, size check; prints `public_url`). Same for thumbnail A.
+2. Never put a video in `backups/`: once it is on YouTube the `uploads/` copy simply expires.
 3. `upload_video` with `source` = that `public_url`, `privacy_status` private, `publish_at` the slot, the metadata
    above, `thumbnail` = thumbnail A's `public_url`, playlist id.
 4. Upload captions, check `get_video` processing status, give the user the Studio link for Test & Compare.
+5. Write the record (below) and fix the master list row with the YouTube link.
+
+## Records (user rule: keep a record of everything, except the video)
+
+Every video the channel makes, stories, explainers and Shorts alike, gets a permanent folder in R2, so nothing
+depends on anyone's memory:
+
+- `backups/INDEX.md`: the master list, newest first (date, type, title, YouTube link, record folder). Read it
+  before picking any topic. Add or fix a row with `r2_gateway.py index-add "| date | type | title | link | folder |"`
+  (a row with the same link or folder is replaced).
+- `backups/<slug>/`: the story episodes (`sun-part1`, `sun-part2`, …). Shorts and explainers use
+  `backups/<YYYY-MM-DD>-<short|video>-<slug>/`.
+- For a story, `python3 -I scripts/archive.py <project> <slug> --upload` builds and uploads the folder from the project.
+  Write `record.md` in the project first: status, YouTube id and publish time, story summary, beat outline, what was
+  rejected and why, spend, lessons. It produces:
+  - `README.md`: the record, with every shot's prompt, generation id, ref sheet and clip id
+  - `transcript.md`: timed, with voice and emotion
+  - `subs.srt`, `shots.json`, `project.json`, `YOUTUBE_METADATA.md`, `record.md`
+  - `images/NNN.jpg` (every shot) and `thumbnails/`
+  - `audio/narration/` and `audio/music/` (mp3)
+- Never the MP4, the AI clips or a project tarball. The video lives on YouTube.
+- After the YouTube upload, update `record.md` with the id and re-run `archive.py` (or re-put `README.md`), then
+  run `index-add`.
+

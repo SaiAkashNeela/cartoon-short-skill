@@ -83,6 +83,14 @@ character's own face. Leave it out for an unbranded video.
 
 <p align="center"><img src="docs/images/endcard.jpg" width="300" alt="End card: Bobble avatar, BEANIE EXPLAINS, @BobbleExplains, Follow for more what-ifs"></p>
 
+## Long-form story episodes (`story-videos/`)
+
+A second skill for 10–20 minute narrated "what if" stories in a dark, hand-drawn ink-wash style (first episode:
+*"What If the Sun Went Out Tomorrow? Part 1"*, 13.6 min). The same characters stay identical across ~100 AI images
+(ArivuStudio, locked reference sheets), with a few silent AI clips, two Cartesia narrators and Lyria music, assembled
+in code with animated title/end cards, small subtitles and day counters. It also covers thumbnails for YouTube's
+Test & Compare, and hosting big uploads on Cloudflare R2. Start at [`story-videos/SKILL.md`](story-videos/SKILL.md).
+
 ## Publish straight to YouTube (optional)
 
 `youtube-mcp/` is an MCP server for your own channel: upload Shorts, schedule them, edit metadata, manage playlists,

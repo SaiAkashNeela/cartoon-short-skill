@@ -1,0 +1,10 @@
+{
+  "A_nosun":  {"src": "raw/A_nosun.jpg",  "size": 165, "align": "right", "x": -60, "y": 36,
+               "lines": [[["NO ", "white"], ["SUN?", "accent"]]]},
+  "B_street": {"src": "raw/B_street.jpg", "size": 150, "align": "left", "x": 56, "y": 36,
+               "lines": [[["8", "accent"], [" MINUTES", "white"]]]},
+  "C_door":   {"src": "raw/C_door.jpg",   "size": 175, "align": "left", "x": 60, "y": 40,
+               "lines": [[["OPEN ", "white"]], [["IT?", "accent"]]]},
+  "D_hatch":  {"src": "raw/D_hatch.jpg",  "size": 140, "align": "left", "x": 56, "y": 36,
+               "lines": [[["30", "accent"], [" YEARS", "white"]], [["LATER", "white"]]]}
+}

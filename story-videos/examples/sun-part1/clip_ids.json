@@ -1,0 +1,17 @@
+{
+ "clips": {
+  "004": "3fd89e58-6c02-4d5d-8ed3-236ad2d427da",
+  "060": "3f9af24d-462a-485f-922f-11620785966d",
+  "093": "461ea592-b691-4b91-b7c9-69177d035c27",
+  "035": "fd51a228-2fe7-4d68-a7fa-e0844409874c",
+  "068": "3d322731-bb32-441b-8343-556409a9830b",
+  "076": "5ff6a244-70d3-4db7-a5ea-0f48306a4294",
+  "080": "538b4fb9-02b4-4f3b-96c7-ce654964b695",
+  "016": "bae47f65-4904-4ee1-9dc1-2fd37df6ba5d",
+  "039": "8fc0d9ee-5ac5-4e3a-a8c4-5c65c416e060",
+  "053": "f31ecab8-692e-43de-83ca-e5125a472004",
+  "062": "f07bedc5-0ee4-4ffb-b3d6-4605a27d81fe",
+  "096": "code:tools/make_star.py (AI clip d8a6cb5c rejected: ribbon trail)"
+ },
+ "note": "ArivuStudio generation ids; images are in gen/img_NNN.json of the project"
+}

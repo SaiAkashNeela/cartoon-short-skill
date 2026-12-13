@@ -1,0 +1,25 @@
+{
+  "title": "What If the Sun Went Out Tomorrow? (Part 1)",
+  "output": "What_If_the_Sun_Went_Out_Tomorrow_Part1.mp4",
+  "brand": "BOBBLE EXPLAINS",
+  "accent": [242, 194, 48],
+  "subtitle_px": 32,
+  "counter_y": 0.22,
+  "refs": {
+    "BOB":  "613af5eb-3918-4d0e-9ea3-f06f22653de6",
+    "MIRA": "2e60c42d-636b-4f05-b4e6-22c7558db116",
+    "FAM":  "e14cf23c-1e5e-494a-88ab-182f4c53c5e5"
+  },
+  "voices": {
+    "M": {"name": "Carl", "id": "ed82c17b-4704-4d34-be43-5d19065acdf1"},
+    "F": {"name": "Marian", "id": "26403c37-80c1-4a1a-8692-540551ca2ae5"}
+  },
+  "title_card": {"after_shot": 6, "bg": "img/004.jpg", "lines": ["WHAT IF THE SUN", "WENT OUT TOMORROW?"],
+                 "sub": "PART 1", "duration": 8, "music": "02_title"},
+  "end_card": {"bg": "img/095.jpg", "big": "PART 2", "sub": "COMING SOON",
+               "note": "Subscribe so you don’t miss what happens next.", "duration": 12, "music": "11_end"},
+  "cues": [[1, 6, "01_cold_open"], [7, 13, "00_family_A"], [14, 22, "03_dayone"], [23, 34, "04_cold"],
+           [35, 38, "00_dread_B"], [39, 43, "05_crossing"], [44, 52, "06_shelter"], [53, 56, "03_dayone"],
+           [57, 67, "07_door"], [68, 80, "08_sacrifice"], [81, 92, "09_mira"], [93, 98, "10_surface"]],
+  "mix": {"music_gain_story": -14, "music_gain_card": -7, "duck_db": -6}
+}

@@ -1,0 +1,86 @@
+---
+name: story-videos
+license: MIT (see ../LICENSE). Copyright (c) 2026 Sai Akash Neela
+metadata:
+  author: Sai Akash Neela
+  homepage: https://github.com/SaiAkashNeela/cartoon-short-skill
+description: Make long-form (10–20 min) narrated "what if" STORY episodes for the Bobble Explains channel in a dark, hand-drawn ink-wash style. The same characters stay identical in every image: Bobble (yellow bobble hat, blue hoodie) and his family, with grey, faceless background people. Built from ArivuStudio images (Nano Banana 3), a few silent AI clips (Omni Flash), two Cartesia narrators (male, then female), Lyria music cues, Ken-Burns assembly in code with animated title/end cards, small burned-in subtitles and day counters, plus YouTube thumbnails (Test & Compare), metadata and an R2-hosted upload. Use it whenever the user wants a story episode, "Part 2", a long what-if story like "Would you board a ship to another star", or anything in this series. NOT for Shorts or the 3–5 min explainers: those use ../cartoon-shorts.
+---
+
+# Story videos (Bobble Explains, long form)
+
+A finished episode is a 1920×1080 / 30 fps MP4 of 12–15 minutes: about 100 shots, mostly stills held 5–15 s with a slow
+Ken Burns move, and 10–12 silent AI clips of 8–10 s at the big moments. A male narrator (Bobble) tells the first part,
+then a female narrator (his daughter Mira) takes over. Music stays far under the voice. Part 1 of the first story took
+about 4 hours of work and cost about £18 (ArivuStudio) plus Cartesia narration credits.
+
+Files in this skill:
+- `scripts/build.py`: the assembler (timeline, Ken Burns, clips, cards, music mix, subtitles, final, share copy)
+- `scripts/assets.py`: image prompts from the shot list, downloads, status, contact sheets and clip strips for review
+- `scripts/thumbs.py`: thumbnail compositor (AI picture + Anton headline)
+- `scripts/r2_upload.py`: puts the finished MP4 on R2 and prints a download link for the YouTube upload
+- `scripts/fetch_fonts.sh`: downloads Cinzel, Montserrat and Anton into `fonts/` (run once per machine)
+- `references/cast.md`: **the cast bible: locked reference-sheet ids, descriptions, voices. Read first.**
+- `references/production.md`: prompt formulas, clip rules, narration and music settings, every pitfall met so far
+- `references/youtube.md`: thumbnails, metadata, quota, upload slots, R2 hosting, Test & Compare
+- `examples/sun-part1/`: the complete config and shot list of "What If the Sun Went Out Tomorrow? Part 1"
+
+## Project folder
+
+```
+<project>/project.json   titles, cards, cues, refs, voices        (copy examples/sun-part1/project.json)
+<project>/shots.json     {"shots": [...]}                         (one entry per shot, see below)
+<project>/img/NNN.jpg    still per shot      <project>/clips/NNN.mp4   clip per clip-shot
+<project>/gen/vo_NNN.mp3 narration per shot  <project>/music/<cue>.wav music cues
+<project>/thumbnails/    raw/ pictures + thumbs.json
+```
+
+A shot: `{"n": 14, "v": "M", "say": "spoken text", "sub": "subtitle text (digits allowed)", "emo": "calm",
+"ref": "BOB|MIRA|FAM|CAST", "img": "scene description", "clip": "motion description or null",
+"counter": "DAY 1 or null", "pause": 0.9, "reuse": null}`. `v` is `M` (Bobble), `F` (Mira) or `-` (silent shot:
+needs a clip). Write numbers as words in `say` ("nine fourteen") and as digits in `sub` ("9:14").
+
+## Workflow
+
+1. **Story first, approval first.** Pitch 3–5 one-paragraph stories; the user picks. Then a beat outline: cold open
+   (30–45 s, ends on a hook) → title card → 5–6 acts with an escalating counter (DAY 1, DAY 7 … 30 YEARS LATER) → a cliffhanger
+   for the next part. Real science only (check every number). The family must be warm and specific (names, habits, one
+   object each: Lena knitted the hat, Theo's rabbit "Mister Buttons", Mira's telescope).
+2. **Shot list** (`shots.json`): ~100 shots for ~13 min (about 1,550 words of narration at speed 0.9). Mark 10–12
+   clip shots at the turning points. Plan the voice handover (Mira takes over for the last act).
+3. **Images.** `python3 scripts/assets.py <project> prompts` writes `gen/image_jobs.json`. Shots with a family member
+   use `editOf` on their locked sheet; everything else is **text-only** (see production.md: editing the grey-cast
+   sheet leaks the whole line-up into the scene). Run the generate_image calls in batches of ~25 through background
+   agents (keeps this context small); save each result as `gen/img_NNN.json` `{n,id,url}`. Then `assets.py fetch` and
+   **look at every image** with `assets.py sheet`: wrong character, extra colour on background people, text, a dead
+   character alive later. Redo the failures (text-only for crowds). Budget ~£0.05 an image.
+4. **Clips.** Only from approved stills: `generate_video` with `fromImage` = the still's id, 1080p, `sound: false`,
+   8–10 s, prompt starting "Hand-drawn ink-wash animated film style, keep the exact look of the image" (+ "all people
+   stay grey" when there is a crowd). Save `gen/clip_NNN.json`, fetch, check every clip with `assets.py strip NNN`.
+   If a simple effect keeps failing (a star that moves), draw it in code instead (examples: the moving star in the
+   Sun story). £0.69 (8 s) / £0.86 (10 s) each.
+5. **Narration** with the Cartesia connector: model sonic, speed 0.9, the shot's `emo`, mp3 44.1 kHz 128 kbps →
+   `gen/vo_NNN.mp3`. Voices in cast.md. One call per shot.
+6. **Music** with `arivustudio_generate_music` (Lyria: 30 s pieces, looped by the assembler): one title theme (15 s),
+   one end theme (20 s), and 8–12 story cues by mood. Name them in `project.json` `cues` as [first shot, last shot, file].
+7. **Build** (stills render ~4/min on 4 CPUs; run long stages in the background):
+   ```
+   python3 scripts/build.py <project> visuals    # cards + every segment + frame-exact check
+   python3 scripts/build.py <project> audio      # narration -16 LUFS, music bed ~-30..-34 LUFS, ducking, cards louder
+   python3 scripts/build.py <project> subs       # small 32 px subtitles + subs.srt
+   python3 scripts/build.py <project> final      # burn subs, mux, print streams (must be exactly 1 video + 1 audio)
+   python3 scripts/build.py <project> share      # ~360 MB copy for sending in chat (limit 500 MB)
+   ```
+   Preview the cards alone with `build.py <project> cards`. QA: grab frames at the cold open, title card, a counter,
+   a clip, the voice handover and the end card; confirm `frames: ... OK`, mix ≈ -16 LUFS.
+8. **Thumbnails**: 3–4 concepts (see youtube.md), `python3 scripts/thumbs.py <project>`, check `feed_check.jpg`.
+9. **Publish** (youtube.md): R2 link → `upload_video` scheduled for the night slot, captions, thumbnail A; the user
+   adds B and C in YouTube Studio → Test & Compare.
+
+## Non-negotiables (from the user)
+
+- Everything dark, even mornings (blue hour + one warm lamp). Hand-drawn ink-wash look.
+- The lead looks exactly the same in every image; no scarf, no long coat (that was another channel's look).
+- Background people: light-grey round heads, dot eyes, grey clothes, never a line-up facing camera.
+- Music low ("little to medium"), subtitles small, title and end cards animated with fades.
+- Ask before spending on a new story's images; show samples before big batches; never upload without the user's go.

@@ -51,14 +51,25 @@ upload itself can happen any time after the 08:00 quota reset.
 ## Hosting the file for `upload_video` (Cloudflare R2)
 
 `upload_video` downloads from a URL, and the master MP4 is 600+ MB (GitHub refuses files over 100 MB).
-Bucket: `bobble-uploads`, lifecycle rule "uploads/ expire after 1 day" (+ abort incomplete multipart after 1 day),
-so every hosted video deletes itself about a day after it lands, whether or not anyone remembers.
 
-1. Mint short-lived credentials with the Cloudflare connector (`mcp__CloudFlare__execute`):
-   `POST /accounts/{account_id}/r2/temp-access-credentials` with `{bucket: "bobble-uploads", parentAccessKeyId:
-   <the user's R2 token's Access Key ID>, permission: "object-read-write", prefixes: ["uploads/"], ttlSeconds: 43200}`.
-2. `pip install boto3`, then run `scripts/r2_upload.py <master.mp4> uploads/<slug>-<random>.mp4 10` with the three
-   values in that command's environment only.
-3. `upload_video` with `source` = the printed link, `privacy_status` private, `publish_at` the slot, the metadata
-   above, `thumbnail` = thumbnail A (host it the same way), playlist id.
+- Bucket `bobble-uploads` (private). Lifecycle: `uploads/` deletes itself 1 day after upload; incomplete
+  multipart uploads are aborted after 1 day. `backups/` is kept (project tarballs, master copies, thumbnails, srt).
+- Upload gateway: the Worker `bobble-uploads-gateway` (source `scripts/r2_gateway_worker.js`), at
+  `https://bobble-uploads-gateway.mrsan.workers.dev`, with an R2 binding to the bucket. Writes, lists, deletes and
+  `backups/` reads need the header `x-upload-key`. `GET /f/uploads/<key>` is public (Range supported) so YouTube can
+  fetch it, and only works for `uploads/`, so give hosted files unguessable names.
+- The Worker stores only the SHA-256 of the password (secret `UPLOAD_KEY_SHA256`). The password lives in a mode-600
+  file in the session scratchpad and is never printed. If the file is gone (new container), rotate:
+  `umask 077; openssl rand -hex 32 > <scratch>/r2_gateway.key`, print only `sha256sum` of it, then set the Worker
+  secret with the Cloudflare connector: `PUT /accounts/{account_id}/workers/scripts/bobble-uploads-gateway/secrets`
+  `{name: "UPLOAD_KEY_SHA256", text: <hash>, type: "secret_text"}`.
+- Why not S3 keys: the R2 temp-credentials API must be called with the parent token's own value, which the
+  Cloudflare connector does not have, and S3 secrets would have to pass through chat.
+
+1. `export R2_GATEWAY_URL=https://bobble-uploads-gateway.mrsan.workers.dev R2_GATEWAY_KEY_FILE=<scratch>/r2_gateway.key`
+2. `python3 -I scripts/r2_gateway.py put <master.mp4> uploads/<slug>-$(openssl rand -hex 8).mp4` (50 MB parts,
+   retries, size check; prints `public_url`). Same for thumbnail A. Keep a copy of the master and the project tarball
+   under `backups/<slug>/`.
+3. `upload_video` with `source` = that `public_url`, `privacy_status` private, `publish_at` the slot, the metadata
+   above, `thumbnail` = thumbnail A's `public_url`, playlist id.
 4. Upload captions, check `get_video` processing status, give the user the Studio link for Test & Compare.

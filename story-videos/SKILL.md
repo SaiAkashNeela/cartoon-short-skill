@@ -18,7 +18,7 @@ Files in this skill:
 - `scripts/build.py`: the assembler (timeline, Ken Burns, clips, cards, music mix, subtitles, final, share copy)
 - `scripts/assets.py`: image prompts from the shot list, downloads, status, contact sheets and clip strips for review
 - `scripts/thumbs.py`: thumbnail compositor (AI picture + Anton headline)
-- `scripts/r2_upload.py`: puts the finished MP4 on R2 and prints a download link for the YouTube upload
+- `scripts/r2_gateway.py` + `scripts/r2_gateway_worker.js`: puts the finished MP4 on R2 through the upload Worker and prints the public link for the YouTube upload
 - `scripts/fetch_fonts.sh`: downloads Cinzel, Montserrat and Anton into `fonts/` (run once per machine)
 - `references/cast.md`: **the cast bible: locked reference-sheet ids, descriptions, voices. Read first.**
 - `references/production.md`: prompt formulas, clip rules, narration and music settings, every pitfall met so far

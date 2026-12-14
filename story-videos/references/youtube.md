@@ -23,16 +23,32 @@ the headline (`x`, `y`, `size`) if it does.
 user opens the video in Studio → Thumbnail → Test & Compare → adds B and C. YouTube shows each to part of the
 audience and keeps the one with the most watch time. Do this for every video.
 
-## Metadata
+## Metadata (story episodes)
 
-- Title: the question itself, e.g. "What If the Sun Went Out Tomorrow? (Part 1)".
-- Description: 2-line hook, 1 paragraph of story (no spoilers), "Part 2 is coming soon. Subscribe…", chapters from
-  `build/timeline.json` (first shot of each act; first chapter 0:00), one line saying it is fiction built on real
-  science, 3–5 hashtags (#WhatIf #Space #AnimatedStory #BobbleExplains …).
-- 12–15 tags; category 1 (Film & Animation); made_for_kids false (deaths); contains_synthetic_media false (clearly
-  animated, not realistic), notify_subscribers true.
-- Captions: upload `build/subs.srt` as "en".
-- Playlist: a series playlist per story ("What If the Sun Went Out") so Part 2 autoplays after Part 1.
+- **Title: never "What If" (Sai's rule, 14 Dec 2026; Shorts may use it, story videos may not).** Lead with the main
+  search keyword as a dramatic statement, then a genre tag, then the part: "The Day the Sun Went Out | Animated
+  Survival Story (Part 1)", "The Night the Oceans Drained | Animated Disaster Story", "Earth Stopped Spinning |
+  Animated Survival Story". ≤ 70 characters; the keyword (sun, moon, oceans…) in the first 4 words; both parts of a
+  story keep the same title apart from "(Part N)".
+- Description: 2-line hook that uses the search phrase people type ("what if the sun went out", "what would happen
+  if…": these belong in the description and tags, just not the title); 1 paragraph of story (no spoilers); "Part 2
+  is coming soon. Subscribe…" (Part 1) or "Watch Part 1 first: https://youtu.be/<id>" near the top (Part 2);
+  **clickable chapters** (see below); one line saying it is fiction built on real science; 3–5 hashtags with the topic
+  first (#TheSun #Space #AnimatedStory #BobbleExplains #WhatIf): the first three show above the title, so #WhatIf
+  goes last.
+- **Chapters** (every story video): a `Chapters` block with one `M:SS Name` line per act from `build/timeline.json`
+  (first shot of each act). YouTube only makes them clickable if: the first is `0:00`, there are at least 3, each is
+  at least 10 s long, they go up in order, and the last is before the video ends. Check against ffprobe's duration.
+  Short, curious names (Cold open, Day one, The cold, The door).
+- 12–15 tags: the search phrases ("what if the sun went out", "what if the sun disappeared"), the topic words,
+  "animated story", "survival story", "bobble explains". Category 1 (Film & Animation); made_for_kids false (deaths);
+  contains_synthetic_media false (clearly animated, not realistic), notify_subscribers true.
+- Captions: upload `build/subs.srt` as "en". Translations: title + description for es, pt, hi, fr, de, id, ar, ru,
+  ja, ko (titles translated without "What If" too; chapters kept in the translated descriptions) in one
+  `PUT /videos` call with part snippet,localizations (keep categoryId "1", defaultLanguage "en").
+- Playlist: "Bobble Stories" (all stories in order, so Part 2 autoplays after Part 1).
+- When Part 2 is uploaded, edit Part 1's description: replace "Part 2 is coming soon" with
+  "▶️ Part 2: https://youtu.be/<id>" (one `update_video`, 50 units).
 
 ## Quota (YouTube Data API: 10,000 units a day, resets 08:00 UK)
 

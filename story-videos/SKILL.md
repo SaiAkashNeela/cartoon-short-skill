@@ -4,12 +4,13 @@ license: MIT (see ../LICENSE). Copyright (c) 2026 Sai Akash Neela
 metadata:
   author: Sai Akash Neela
   homepage: https://github.com/SaiAkashNeela/cartoon-short-skill
-description: Make long-form (8–10 min per part, always under 10:00) narrated "what if" STORY episodes for the Bobble Explains channel in a dark, hand-drawn ink-wash style. The same characters stay identical in every image: Bobble (yellow bobble hat, blue hoodie) and his family, with grey, faceless background people. Built from ArivuStudio images (Nano Banana 3), a few silent AI clips (Omni Flash), two Cartesia narrators (male, then female), Lyria music cues, Ken-Burns assembly in code with animated title/end cards, small burned-in subtitles and day counters, plus YouTube thumbnails (Test & Compare), metadata and an R2-hosted upload. Use it whenever the user wants a story episode, "Part 2", a long what-if story like "Would you board a ship to another star", or anything in this series. NOT for Shorts or the 3–5 min explainers: those use ../cartoon-shorts.
+description: Make long-form (two-part stories of 8–10 min per part, always under 10:00; single stories under 12:00) narrated "what if" STORY episodes for the Bobble Explains channel in a dark, hand-drawn ink-wash style. The same characters stay identical in every image: Bobble (yellow bobble hat, blue hoodie) and his family, with grey, faceless background people. Built from ArivuStudio images (Nano Banana 3), a few silent AI clips (Omni Flash), two Cartesia narrators (male, then female), Lyria music cues, Ken-Burns assembly in code with animated title/end cards, small burned-in subtitles and day counters, plus YouTube thumbnails (Test & Compare), metadata and an R2-hosted upload. Use it whenever the user wants a story episode, "Part 2", a long what-if story like "Would you board a ship to another star", or anything in this series. NOT for Shorts or the 3–5 min explainers: those use ../cartoon-shorts.
 ---
 
 # Story videos (Bobble Explains, long form)
 
-A finished episode is a 1920×1080 / 30 fps MP4 of 8–10 minutes and **always under 10:00** (user rule; Part 1 of the Sun
+A finished episode is a 1920×1080 / 30 fps MP4: a part of a two-part story is 8–10 minutes and **always under 10:00**,
+a single story **always under 12:00** (user rules; Part 1 of the Sun
 story ran 13:38, before the rule): about 65–75 shots, mostly stills held 5–15 s with a slow
 Ken Burns move, and 10–12 silent AI clips of 8–10 s at the big moments. A male narrator (Bobble) tells the first part,
 then a female narrator (his daughter Mira) takes over. Music stays far under the voice. Part 1 of the first story took
@@ -46,8 +47,10 @@ needs a clip). Write numbers as words in `say` ("nine fourteen") and as digits i
 
 1. **Story first, approval first.** Pitch 3–5 one-paragraph stories; the user picks. Then a beat outline: cold open
    (30–45 s, ends on a hook) → title card → 4–5 acts with an escalating counter (DAY 1, DAY 7 … 30 YEARS LATER) → a cliffhanger
-   for the next part. Some stories are a single episode that ends inside 10 minutes; others run 2–3 parts of under
-   10 minutes each. Decide up front and say which in the pitch. Real science only (check every number). The family must be warm and specific (names, habits, one
+   for the next part. The weekly plan (user, 14 Dec 2026; one story publishes every night at 01:30 UK): Tue + Wed and
+   Fri + Sat are two-part stories (each part under 10:00); Mon, Thu and Sun are complete single stories under 12:00
+   (10:00–11:45). The scheduled story task follows this. Every full video must be as gripping as the Sun story: cold
+   open on the most dramatic moment, a new twist or choice every 60–90 s, warm specific family stakes. Real science only (check every number). The family must be warm and specific (names, habits, one
    object each: Lena knitted the hat, Theo's rabbit "Mister Buttons", Mira's telescope).
 2. **Shot list** (`shots.json`): ~65–75 shots for ~9 min (about 1,050–1,100 words of narration at speed 0.9; cards and pauses take the rest). Mark 7–9
    clip shots at the turning points. Plan the voice handover (Mira takes over for the last act).

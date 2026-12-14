@@ -86,3 +86,29 @@ Without clips it is about £0.85.
   If a picture puts Bobble's face high, move the hook with `hook.y` or choose a picture with headroom.
 - Picture moves: `in`, `out`, `up`, `left`, `right`; every cut gets a small punch-in (`no_punch` to skip, e.g. right
   after a clip that starts on the same picture).
+
+## Publishing: title, description, tags (the channel's proven Short format; keep it exactly)
+
+Model: "What Happens If You Take Out a Payday Loan? 💸" (youtu.be/eOwwu4inkm0). Every Short gets all of this:
+
+- **Title**: the search question people type, ≤ 60 characters, one emoji at the end:
+  "What Happens If You Never Wash Your Bed Sheets? 🛏️", "What Happens If You Overeat? Hour by Hour 🦃".
+- **Description**, in this order:
+  1. Hook paragraph that starts with the exact title question as a keyword phrase, then the 2–3 most surprising
+     numbers from the Short, ending on the emoji.
+  2. "In this animated what-if Short, Bobble …": one or two sentences of what happens and the takeaway.
+  3. `📌 Facts in this video` and 3–5 bullets (•), each one checkable, then `Sources:` naming real organisations
+     and publications (NHS, CDC, WHO, CFPB, a named study with its year). Never invent a source.
+  4. `💬 What should Bobble try next? Drop your what-if in the comments!`
+     `🔔 Subscribe to @BobbleExplains for more what-ifs.`
+     `▶️ All what-ifs: https://www.youtube.com/playlist?list=PLWZDX2CDz6R0`
+  5. A one-line disclaimer that fits the topic ("An animated explainer for general education, not medical advice." /
+     "… not financial advice.").
+  6. 3–5 hashtags, `#shorts` first, then `#whatif` and 1–3 topic tags.
+- **Tags**: 12–15: the exact title question, 3–5 variations people search ("how long can you …", "… explained"),
+  the topic words, plus `Bobble Explains`, `what if`, `what if shorts`, `shorts`, `animated explainer`.
+- **Settings**: category 27 (Education), `defaultLanguage` and `defaultAudioLanguage` "en", made_for_kids false,
+  playlist PLWZDX2CDz6R0 ("What If…? Shorts"), `captions.srt` uploaded as "en".
+- **Translations**: title + a SHORT description (the key numbers, the takeaway, the subscribe line, the disclaimer,
+  3 hashtags in that language) for es, pt, hi, fr, de, id, ar, ru, ja, ko, in one `PUT /videos` call.
+- No chapters: YouTube does not show chapters on Shorts. (Story episodes always get clickable chapters.)

@@ -1,9 +1,8 @@
 # YouTube upload: Part 1
 
-## Title (pick one)
-1. What If the Sun Went Out Tomorrow? (Part 1)
-2. The Sun Went Out at 9:14 on a Tuesday | What If… Part 1
-3. What If the Sun Disappeared? A Father's Story (Part 1)
+## Title
+The Day the Sun Went Out | Animated Survival Story (Part 1)
+(Sai, 14 Dec 2026: no "What If" in story video titles; the search phrases stay in the description and tags.)
 
 ## Description
 The Sun went out at 9:14 on a Tuesday morning, and for 8 minutes and 20 seconds nobody knew.
@@ -26,7 +25,7 @@ Chapters
 
 This is a fictional story built on real science: the 8-minute light delay, how fast Earth would cool, and life around geothermal heat.
 
-#WhatIf #Space #TheSun #AnimatedStory #BobbleExplains
+#TheSun #Space #AnimatedStory #BobbleExplains #WhatIf
 
 ## Tags
 what if the sun went out, what if the sun disappeared, sun disappeared, what if, what if scenario, animated story, space story, science story, survival story, the sun, bobble explains, sad animation, emotional story, earth without sun, frozen earth

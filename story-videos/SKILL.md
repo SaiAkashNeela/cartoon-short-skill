@@ -27,7 +27,7 @@ Files in this skill:
 - `references/cast.md`: **the cast bible: locked reference-sheet ids, descriptions, voices. Read first.**
 - `references/production.md`: prompt formulas, clip rules, narration and music settings, every pitfall met so far
 - `references/youtube.md`: thumbnails, metadata, quota, upload slots, R2 hosting, Test & Compare
-- `examples/sun-part1/`: the complete config and shot list of "What If the Sun Went Out Tomorrow? Part 1"
+- `examples/sun-part1/`: the complete config and shot list of "The Day the Sun Went Out (Part 1)" (published title card said "What If…"; new episodes must not)
 - `references/shorts.md` + `examples/short-fall-through-ice/short.json`: **daily Shorts in this style** (rules, workflow, costs)
 
 ## Project folder
@@ -97,4 +97,5 @@ needs a clip). Write numbers as words in `say` ("nine fourteen") and as digits i
 - Background people: light-grey round heads, dot eyes, grey clothes, never a line-up facing camera.
 - Music low ("little to medium"), subtitles small, title and end cards animated with fades.
 - Every Part 2+ thumbnail shows "PART N" in medium size under the title.
+- Story video titles and title cards never say "What If" (Shorts may). Every story description has clickable chapters (references/youtube.md).
 - Ask before spending on a new story's images; show samples before big batches; never upload without the user's go.

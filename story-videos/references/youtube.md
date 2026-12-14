@@ -46,7 +46,11 @@ audience and keeps the one with the most watch time. Do this for every video.
 - Captions: upload `build/subs.srt` as "en". Translations: title + description for es, pt, hi, fr, de, id, ar, ru,
   ja, ko (titles translated without "What If" too; chapters kept in the translated descriptions) in one
   `PUT /videos` call with part snippet,localizations (keep categoryId "1", defaultLanguage "en").
-- Playlist: "Bobble Stories" (all stories in order, so Part 2 autoplays after Part 1).
+- Playlist: "Bobble Stories | Animated Science Stories", id **PLJUjhm18yyOY** (public; all stories in order, so Part 2
+  autoplays after Part 1). Use this id; never create another stories playlist.
+- Thumbnails: until the channel is phone-verified (youtube.com/verify), YouTube refuses custom thumbnails with 403
+  "doesn't have permissions to upload and set custom video thumbnails". Carry on without it and send Sai all the
+  options to set in Studio (A first, then B and C in Test & Compare).
 - When Part 2 is uploaded, edit Part 1's description: replace "Part 2 is coming soon" with
   "▶️ Part 2: https://youtu.be/<id>" (one `update_video`, 50 units).
 

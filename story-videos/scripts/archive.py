@@ -88,7 +88,7 @@ def main():
         "- Cues: " + ", ".join(f"shots {a}-{b} `{c}`" for a, b, c in cues),
         "\n## Thumbnails\n",
         "\n".join(f"- {k}: generation `{tids.get(k, '?')}`, text {json.dumps(v.get('lines'), ensure_ascii=False)}"
-                  for k, v in thumbs.items()),
+                  for k, v in thumbs.items() if not k.startswith("_") and isinstance(v, dict)),
         "\n## YouTube metadata\n", meta,
         "\n## Files here\n",
         "README.md, transcript.md, subs.srt, shots.json, project.json, YOUTUBE_METADATA.md, images/NNN.jpg, "

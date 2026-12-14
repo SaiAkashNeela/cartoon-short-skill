@@ -4,7 +4,7 @@ license: MIT (see ../LICENSE). Copyright (c) 2026 Sai Akash Neela
 metadata:
   author: Sai Akash Neela
   homepage: https://github.com/SaiAkashNeela/cartoon-short-skill
-description: Make long-form (two-part stories of 8–10 min per part, always under 10:00; single stories under 12:00) narrated "what if" STORY episodes for the Bobble Explains channel in a dark, hand-drawn ink-wash style. The same characters stay identical in every image: Bobble (yellow bobble hat, blue hoodie) and his family, with grey, faceless background people. Built from ArivuStudio images (Nano Banana 3), a few silent AI clips (Omni Flash), two Cartesia narrators (male, then female), Lyria music cues, Ken-Burns assembly in code with animated title/end cards, small burned-in subtitles and day counters, plus YouTube thumbnails (Test & Compare), metadata and an R2-hosted upload. Use it whenever the user wants a story episode, "Part 2", a long what-if story like "Would you board a ship to another star", or anything in this series. NOT for Shorts or the 3–5 min explainers: those use ../cartoon-shorts.
+description: Make long-form (two-part stories of 8–10 min per part, always under 10:00; single stories under 12:00) narrated "what if" STORY episodes for the Bobble Explains channel in a dark, hand-drawn ink-wash style. The same characters stay identical in every image: Bobble (yellow bobble hat, blue hoodie) and his family, with grey, faceless background people. Built from ArivuStudio images (Nano Banana 3), a few silent AI clips (Omni Flash), two Cartesia narrators (male, then female), Lyria music cues, Ken-Burns assembly in code with animated title/end cards, small burned-in subtitles and day counters, plus YouTube thumbnails (Test & Compare), metadata and an R2-hosted upload. Use it whenever the user wants a story episode, "Part 2", a long what-if story like "Would you board a ship to another star", or anything in this series. Also for the channel's daily YouTube Shorts (from 14 Dec 2026): vertical, under one minute, same dark Bobble, built with scripts/short_build.py (references/shorts.md). NOT for the 3–5 min explainers: those use ../cartoon-shorts.
 ---
 
 # Story videos (Bobble Explains, long form)
@@ -20,6 +20,7 @@ Files in this skill:
 - `scripts/build.py`: the assembler (timeline, Ken Burns, clips, cards, music mix, subtitles, final, share copy)
 - `scripts/assets.py`: image prompts from the shot list, downloads, status, contact sheets and clip strips for review
 - `scripts/thumbs.py`: thumbnail compositor (AI picture + Anton headline)
+- `scripts/short_build.py`: the vertical Short builder (hook title, stage bar + counter, captions, recap, end card, mix)
 - `scripts/archive.py`: builds and uploads the permanent R2 record of an episode (README, transcript, images, audio)
 - `scripts/r2_gateway.py` + `scripts/r2_gateway_worker.js`: puts the finished MP4 on R2 through the upload Worker and prints the public link for the YouTube upload
 - `scripts/fetch_fonts.sh`: downloads Cinzel, Montserrat and Anton into `fonts/` (run once per machine)
@@ -27,6 +28,7 @@ Files in this skill:
 - `references/production.md`: prompt formulas, clip rules, narration and music settings, every pitfall met so far
 - `references/youtube.md`: thumbnails, metadata, quota, upload slots, R2 hosting, Test & Compare
 - `examples/sun-part1/`: the complete config and shot list of "What If the Sun Went Out Tomorrow? Part 1"
+- `references/shorts.md` + `examples/short-fall-through-ice/short.json`: **daily Shorts in this style** (rules, workflow, costs)
 
 ## Project folder
 
@@ -87,6 +89,8 @@ needs a clip). Write numbers as words in `say` ("nine fourteen") and as digits i
    the row to `backups/INDEX.md`. Do it again once the YouTube id is known. Everything but the video is kept forever.
 
 ## Non-negotiables (from the user)
+
+- Every Short is under one minute (short_build.py stops at 59.5 s).
 
 - Everything dark, even mornings (blue hour + one warm lamp). Hand-drawn ink-wash look.
 - The lead looks exactly the same in every image; no scarf, no long coat (that was another channel's look).

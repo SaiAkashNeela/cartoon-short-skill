@@ -25,11 +25,11 @@ audience and keeps the one with the most watch time. Do this for every video.
 
 ## Metadata (story episodes)
 
-- **Title: never "What If" (Sai's rule, 14 Dec 2026; Shorts may use it, story videos may not).** Lead with the main
-  search keyword as a dramatic statement, then a genre tag, then the part: "The Day the Sun Went Out | Animated
-  Survival Story (Part 1)", "The Night the Oceans Drained | Animated Disaster Story", "Earth Stopped Spinning |
-  Animated Survival Story". ≤ 70 characters; the keyword (sun, moon, oceans…) in the first 4 words; both parts of a
-  story keep the same title apart from "(Part N)".
+- **Title: never "What If" (Sai's rule, 14 Dec 2026; Shorts may use it, story videos may not; videos already
+  published keep their titles).** Just the story's name as a short dramatic statement with the main search keyword
+  in it, plus the part, and nothing else (no genre tags like "Animated Survival Story", no "|" add-ons): "The Day
+  the Sun Went Out (Part 1)", "The Night the Oceans Drained", "When Earth Stopped Spinning (Part 2)". ≤ 60
+  characters; both parts of a story keep the same title apart from "(Part N)".
 - Description: 2-line hook that uses the search phrase people type ("what if the sun went out", "what would happen
   if…": these belong in the description and tags, just not the title); 1 paragraph of story (no spoilers); "Part 2
   is coming soon. Subscribe…" (Part 1) or "Watch Part 1 first: https://youtu.be/<id>" near the top (Part 2);

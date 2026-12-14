@@ -1,7 +1,7 @@
 # YouTube upload: Part 1
 
 ## Title
-The Day the Sun Went Out | Animated Survival Story (Part 1)
+The Day the Sun Went Out (Part 1)
 (Sai, 14 Dec 2026: no "What If" in story video titles; the search phrases stay in the description and tags.)
 
 ## Description

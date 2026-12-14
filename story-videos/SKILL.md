@@ -20,6 +20,7 @@ Files in this skill:
 - `scripts/build.py`: the assembler (timeline, Ken Burns, clips, cards, music mix, subtitles, final, share copy)
 - `scripts/assets.py`: image prompts from the shot list, downloads, status, contact sheets and clip strips for review
 - `scripts/thumbs.py`: thumbnail compositor (AI picture + Anton headline)
+- `scripts/topic_check.py`: checks a topic against every published video in backups/INDEX.md (run before spending)
 - `scripts/short_build.py`: the vertical Short builder (hook title, stage bar + counter, captions, recap, end card, mix)
 - `scripts/archive.py`: builds and uploads the permanent R2 record of an episode (README, transcript, images, audio)
 - `scripts/r2_gateway.py` + `scripts/r2_gateway_worker.js`: puts the finished MP4 on R2 through the upload Worker and prints the public link for the YouTube upload
@@ -97,5 +98,7 @@ needs a clip). Write numbers as words in `say` ("nine fourteen") and as digits i
 - Background people: light-grey round heads, dot eyes, grey clothes, never a line-up facing camera.
 - Music low ("little to medium"), subtitles small, title and end cards animated with fades.
 - Every Part 2+ thumbnail shows "PART N" in medium size under the title.
+- Never repeat a topic: before any spend, run `scripts/topic_check.py /tmp/INDEX.md "<phrase>" ...` against the full
+  backups/INDEX.md (list_my_videos only shows the newest 25).
 - Story video titles and title cards never say "What If" (Shorts may). Every story description has clickable chapters (references/youtube.md).
 - Ask before spending on a new story's images; show samples before big batches; never upload without the user's go.

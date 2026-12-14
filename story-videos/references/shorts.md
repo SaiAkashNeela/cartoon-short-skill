@@ -34,6 +34,12 @@ hand-drawn ink-wash look, and Carl narrating. The worked example is `examples/sh
 
 ## Workflow (about 40–60 minutes, about £1–2)
 
+0. **Topic check (MANDATORY, before writing or spending anything)**: `list_my_videos` shows only the newest 25, so it
+   is NOT enough. Get the full list (`r2_gateway.py get backups/INDEX.md /tmp/INDEX.md`) and run
+   `python3 -I scripts/topic_check.py /tmp/INDEX.md "<main phrase>" "<synonym>" "<synonym>"` (e.g. "cash under
+   mattress" "cash at home" "inflation savings"). Exit 1 means the channel already did it: pick another topic and
+   check again. (14 Dec 2026: a Short repeated "Keep Cash Under Your Mattress" from 4 Dec because this was skipped.)
+
 1. **Script**: write `short.json` (copy the example). Lines in `say`, numbers as words. Check the total words
    (120–135).
 2. **Anchor picture**: ONE text-only `arivustudio_generate_image`, `shape` 9:16, size 2K, count 2 (pick the better),

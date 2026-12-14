@@ -47,8 +47,8 @@ needs a clip). Write numbers as words in `say` ("nine fourteen") and as digits i
 
 1. **Story first, approval first.** Pitch 3–5 one-paragraph stories; the user picks. Then a beat outline: cold open
    (30–45 s, ends on a hook) → title card → 4–5 acts with an escalating counter (DAY 1, DAY 7 … 30 YEARS LATER) → a cliffhanger
-   for the next part. The weekly plan (user, 14 Dec 2026; one story publishes every night at 01:30 UK): Tue + Wed and
-   Fri + Sat are two-part stories (each part under 10:00); Mon, Thu and Sun are complete single stories under 12:00
+   for the next part. The weekly plan (user, 14 Dec 2026; one story publishes every night at 01:30 UK, from 14 Dec): Mon +
+   Tue and Thu + Fri are two-part stories (each part under 10:00); Wed, Sat and Sun are complete single stories under 12:00
    (10:00–11:45). The scheduled story task follows this. Every full video must be as gripping as the Sun story: cold
    open on the most dramatic moment, a new twist or choice every 60–90 s, warm specific family stakes. Real science only (check every number). The family must be warm and specific (names, habits, one
    object each: Lena knitted the hat, Theo's rabbit "Mister Buttons", Mira's telescope).

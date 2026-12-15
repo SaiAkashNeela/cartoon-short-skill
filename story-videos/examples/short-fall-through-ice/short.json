@@ -10,7 +10,7 @@
  "sfx": [{"file": "sfx_ice.wav", "shot": 2, "at": 1.15, "peak": 2.55, "lufs": -13}],
  "end": {"brand": "BOBBLE EXPLAINS", "line1": "FOLLOW FOR MORE", "line2": "WHAT-IFS"},
  "shots": [
-  {"n": 1, "move": "in", "say": "What happens if you fall through ice? Bobble's about to find out.", "emo": "scared",
+  {"n": 1, "move": "in", "say": "What happens if you fall through ice? One step, and the lake cracks under him.", "emo": "scared",
    "img_prompt": "ANCHOR (text-only, 9:16): Bobble standing on a frozen lake at night, a crack spreading under his sneakers"},
   {"n": 2, "clip": "clips/02.mp4", "cs": 1.0, "ce": 3.4, "flash": 1.05, "shake": 1.0, "no_punch": true,
    "clip_prompt": "the crack races outward, the ice splits and Bobble drops through into the black water with a splash"},

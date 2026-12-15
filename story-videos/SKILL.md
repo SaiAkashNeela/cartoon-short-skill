@@ -92,6 +92,8 @@ needs a clip). Write numbers as words in `say` ("nine fourteen") and as digits i
 ## Non-negotiables (from the user)
 
 - Every Short is under one minute (short_build.py stops at 59.5 s).
+- Shorts narration never says "Bobble's about to find out", "Bobble is gonna find out", "let's find out" or similar:
+  ask the question, then go straight into what happens (references/shorts.md).
 
 - Everything dark, even mornings (blue hour + one warm lamp). Hand-drawn ink-wash look.
 - The lead looks exactly the same in every image; no scarf, no long coat (that was another channel's look).

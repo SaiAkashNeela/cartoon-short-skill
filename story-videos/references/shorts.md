@@ -18,8 +18,10 @@ hand-drawn ink-wash look, and Carl narrating. The worked example is `examples/sh
 ## What makes it hold attention (copy the example's structure)
 
 1. **0–3 s hook**: the most dramatic picture of the story plus a 2-line title (`hook.lines`, ≤ 14 characters a line,
-   one word in yellow via `hook.yellow`). The first line asks the question and promises the answer
-   ("What happens if you fall through ice? Bobble's about to find out.").
+   one word in yellow via `hook.yellow`). The first line asks the question and the very next words are the action
+   ("What happens if you fall through ice?" then straight into the crack). NEVER narrate filler like "Bobble's about
+   to find out", "Bobble is gonna find out", "let's find out" or "let's see": no line may announce that Bobble will
+   find out. Every narration line says something that happens or a fact.
 2. **The big moment by 4–6 s**: an AI clip (`clip`, with `flash` and `shake`) plus a sound effect (`sfx`) that peaks
    on it.
 3. **A visible clock or counter that escalates**: the stage bar `stages.pills` (2–4 pills, e.g. 1 MIN / 10 MIN /
